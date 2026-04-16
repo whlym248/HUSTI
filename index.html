@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUSTI | 华科学生特质测试</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="background-glow background-glow-left"></div>
+  <div class="background-glow background-glow-right"></div>
+
+  <main class="app-shell">
+    <section class="hero-card" id="introCard">
+      <div class="brand-row">
+        <span class="brand-tag">HUSTI Personality Lab</span>
+        <span class="brand-subtag">For HUSTers Only</span>
+      </div>
+      <h1>HUSTI：你的气质像哪栋楼？</h1>
+      <p class="hero-text">
+        用 30 道校园选择题，测出你的相处偏好与气质底色。
+        最终生成你的 HUSTI 四字母人格码，并给你一张特质雷达图和“魔改角色图”。
+      </p>
+      <div class="hero-points">
+        <div class="point-item">
+          <strong>人格气质</strong>
+          <span>你在关系里更像哪种“推进/守护/表达”？</span>
+        </div>
+        <div class="point-item">
+          <strong>气质雷达</strong>
+          <span>H U S T I 五维偏好一眼看懂。</span>
+        </div>
+        <div class="point-item">
+          <strong>角色出图</strong>
+          <span>你的四字母人格码，会“魔改成”对应角色与建筑。</span>
+        </div>
+      </div>
+      <button class="primary-btn" id="startBtn">开始测试</button>
+    </section>
+
+    <section class="quiz-card hidden" id="quizCard">
+      <div class="quiz-topbar">
+        <div>
+          <p class="mini-label">Question</p>
+          <h2 id="questionCounter">第 1 / 30 题</h2>
+        </div>
+        <button class="ghost-btn" id="restartBtn" type="button">重新开始</button>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="question-chip" id="questionTag">华科场景题</div>
+      <h3 class="question-title" id="questionTitle"></h3>
+      <p class="question-subtitle" id="questionSubtitle"></p>
+
+      <div class="options-grid" id="optionsContainer"></div>
+    </section>
+
+    <section class="result-card hidden" id="resultCard">
+      <p class="mini-label">你的 SBTI 人格码</p>
+      <h2 id="resultCode">HU 型</h2>
+      <h3 id="resultName"></h3>
+      <p class="result-summary" id="resultSummary"></p>
+
+      <div class="result-artGrid">
+        <div class="result-art">
+          <h4>魔改人格角色图</h4>
+          <div id="resultArt" aria-label="魔改人格角色图"></div>
+        </div>
+        <div class="result-building">
+          <h4>像什么建筑</h4>
+          <p class="building-hint" id="buildingHint"></p>
+          <img
+            id="buildingImage"
+            alt="真实建筑图片（待你提供图片URL）"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <div class="result-meter">
+        <h4>你的特质雷达</h4>
+        <div class="radar-grid">
+          <div class="radar-canvas-wrap">
+            <canvas id="radarCanvas" width="360" height="280" aria-label="雷达图：H U S T I 五维得分" role="img"></canvas>
+            <p class="radar-hint">越靠外圈越像</p>
+          </div>
+          <div class="traits-list" id="traitsList"></div>
+        </div>
+      </div>
+
+      <div class="result-block">
+        <h4>你在华科可能的状态</h4>
+        <p id="campusDescription"></p>
+      </div>
+
+      <div class="result-block">
+        <h4>一句话关键词</h4>
+        <p id="keywords"></p>
+      </div>
+
+      <div class="action-row">
+        <button class="primary-btn" id="retryBtn">再测一次</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
